@@ -41,6 +41,9 @@ def resolve_output_path():
 def main():
     path = resolve_output_path()
     text = LINE
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as handle:
         handle.write(text)
     os.chmod(path, 0o644)
